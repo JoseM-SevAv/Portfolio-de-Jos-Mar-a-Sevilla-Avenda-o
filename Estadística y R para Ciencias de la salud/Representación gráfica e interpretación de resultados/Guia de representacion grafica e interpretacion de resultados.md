@@ -254,17 +254,6 @@ PlotS
 ### 2.	Ten en cuenta los siguientes parámetros bioquímicos para toda la población: "glucosa", "leucocitos", "linfocitos", "neutrofilos", "chol", "hdl", "hierro", "igA", "igE", "igG", "igN", "ldl", "pcr", "transferrina", "trigliceridos", "cpk":
 ### •	Para responder este ejercicio, apóyate en un histograma en el que se visualice la frecuencia de cada variable, utilizando aproximadamente 30 bins (a mayor bins, mayor número de barras).
 
-        Como en el apartado anterior instalamos las diferentes librerías. En este caso, la única librería nueva es "tidyverse". "tidyverse" es el conjunto de diferentes librerías para trabajar con datasets y gráficas, esta librería contiene otras como "ggplot2", "dplyr", "readr", etc...
-
-if (!requireNamespace("ggplot2", quietly = TRUE))
-    install.packages("tidyverse")
-
-        Llamamos a las librerías que vayamos a utilizar.
-
-library(ggplot2)
-library(tidyverse)
-library(patchwork)
-
         La variable que usamos es la misma, "df". Como en este caso usamos histogramas se hacen algunas variaciones. Llamamos a la función para hacer gráficos ggplot, en este caso la única variable es glucosa.
 
 Glu <- ggplot(df, aes(glucosa)) + 
@@ -297,6 +286,11 @@ Glu <- ggplot(df, aes(glucosa)) +
   
   geom_density(aes(glucosa), color = "blue", linewidth = 1)
 
+        Por último llamamos a la variable para ver la gráfica.
+
+Glu
+
+        Hacemos lo mismo con el resto de parámetros bioquímicos, algunos de ellos solo tendrán un límite bajo o un límite alto, pero no los dos. La mayoría tendrá ambos.
 
   Leu <- ggplot(df, aes(leucocitos)) +
   geom_histogram(aes(y=..density..), binwidth = 0.5, bins = 30, color = "black", fill = "lightgreen") +
@@ -309,6 +303,9 @@ Glu <- ggplot(df, aes(glucosa)) +
   labs(title = "Distribución poblacional de leucocitos en sangre", x = "Leucocitos(u*10^3/mm3)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(leucocitos),color = "blue", linewidth = 1)
+
+Leu
+
 Lin <- ggplot(df, aes(linfocitos)) +
   geom_histogram(aes(y=..density..), binwidth = 0.1, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(1,4),
@@ -320,6 +317,9 @@ Lin <- ggplot(df, aes(linfocitos)) +
   labs(title = "Distribución poblacional de linfocitos en sangre", x = "Linfocitos(u*10^3/mm3)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(linfocitos),color = "blue", linewidth = 1)
+
+Lin
+
 Neu <- ggplot(df, aes(neutrofilos)) +
   geom_histogram(aes(y=..density..), binwidth = 0.5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(2,7.5),
@@ -331,9 +331,12 @@ Neu <- ggplot(df, aes(neutrofilos)) +
   labs(title = "Distribución poblacional de neutrofilos en sangre", x = "Neutrofilos (u*10^3/mm3", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(neutrofilos),color = "blue", linewidth = 1)
+
+Neu
+
 Cho <- ggplot(df, aes(chol)) +
   geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
-  geom_vline(xintercept = 200, #límite alto
+  geom_vline(xintercept = 200, 
              linetype = 1,
              color = 2,
              linewidth = 1) +
@@ -341,9 +344,12 @@ Cho <- ggplot(df, aes(chol)) +
   labs(title = "Distribución poblacional de colesterol en sangre", x = "colesterol (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(chol),color = "blue", linewidth = 1)
+
+Cho
+
 Hd <- ggplot(df, aes(hdl)) +
   geom_histogram(aes(y=..density..), binwidth = 4, bins = 30, color = "black", fill = "lightgreen") +
-  geom_vline(xintercept = 35, #límite bajo
+  geom_vline(xintercept = 35, 
              linetype = 1,
              color = 2,
              linewidth = 1) +
@@ -351,6 +357,9 @@ Hd <- ggplot(df, aes(hdl)) +
   labs(title = "Distribución poblacional de Hdl en sangre", x = "Hdl (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(hdl),color = "blue", linewidth = 1)
+
+Hd
+
 Fe <- ggplot(df, aes(hierro)) +
   geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(37,145), 
@@ -362,6 +371,9 @@ Fe <- ggplot(df, aes(hierro)) +
   labs(title = "Distribución poblacional de hierro en sangre", x = "Hierro (ug/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(hierro),color = "blue", linewidth = 1)
+
+Fe
+
 ingA <- ggplot(df, aes(iga)) +
   geom_histogram(aes(y=..density..), binwidth = 10, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(76,390), 
@@ -373,6 +385,9 @@ ingA <- ggplot(df, aes(iga)) +
   labs(title = "Distribución poblacional de inmunoglobulina A en sangre", x = "igA (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(iga),color = "blue", linewidth = 1)
+
+ingA
+
 ingE <- ggplot(df, aes(ige)) +
   geom_histogram(aes(y=..density..), binwidth = 7.5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(0,380), 
@@ -384,6 +399,9 @@ ingE <- ggplot(df, aes(ige)) +
   labs(title = "Distribución poblacional de inmunoglobulina E en sangre", x = "igE (U/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(ige),color = "blue", linewidth = 1)
+
+ingE
+
 ingG <- ggplot(df, aes(igg)) +
   geom_histogram(aes(y=..density..), binwidth = 25, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(650,1500), 
@@ -395,6 +413,9 @@ ingG <- ggplot(df, aes(igg)) +
   labs(title = "Distribución poblacional de inmunoglobulina G en sangre", x = "igG (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(igg),color = "blue", linewidth = 1)
+
+ingG
+
 igM <- ggplot(df, aes(ign)) +
   geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(50,300), 
@@ -406,6 +427,9 @@ igM <- ggplot(df, aes(ign)) +
   labs(title = "Distribución poblacional de inmunoglobulina N en sangre", x = "igM (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(ign),color = "blue", linewidth = 1)
+
+ingM
+
 ld <- ggplot(df, aes(ldl)) +
   geom_histogram(aes(y=..density..), binwidth = 10, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = 100, 
@@ -416,6 +440,9 @@ ld <- ggplot(df, aes(ldl)) +
   labs(title = "Distribución poblacional de ldl en sangre", x = "Ldl (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(ldl),color = "blue", linewidth = 1)
+
+ld
+
 Pc <- ggplot(df, aes(pcr)) +
   geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = 5, 
@@ -426,6 +453,9 @@ Pc <- ggplot(df, aes(pcr)) +
   labs(title = "Distribución poblacional de proteína C reactiva en sangre", x = "PCR (mg/L)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(pcr),color = "blue", linewidth = 1)
+
+Pc
+
 Tra <- ggplot(df, aes(transferrina)) +
   geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(200, 400),
@@ -437,6 +467,9 @@ Tra <- ggplot(df, aes(transferrina)) +
   labs(title = "Distribución poblacional de transferrina en sangre", x = "Transferrina (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(transferrina),color = "blue", linewidth = 1)
+
+Tra
+
 Trigl <- ggplot(df, aes(trigliceridos)) +
   geom_histogram(aes(y=..density..), binwidth = 10, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(30, 200),
@@ -448,6 +481,9 @@ Trigl <- ggplot(df, aes(trigliceridos)) +
   labs(title = "Distribución poblacional de trigliceridos en sangre", x = "Trigliceridos (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(trigliceridos),color = "blue", linewidth = 1)
+
+Trigl
+
 crea <- ggplot(df, aes(cpk)) +
   geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
   geom_vline(xintercept = c(30, 200),
@@ -459,3 +495,15 @@ crea <- ggplot(df, aes(cpk)) +
   labs(title = "Distribución poblacional de creatinfosfoquinasa en sangre", x = "CPK (mg/dL)", y="Tendencia en la población") +
   theme_minimal() +
   geom_density(aes(cpk),color = "blue", linewidth = 1)
+
+crea
+
+### 2.1 ¿Qué interpretación sacas de la distribución de los datos de las variables bioquímicas en toda la población? 
+
+#### Hay diferencias entre los distintos integrantes de la población, en el resultado de la glucosa podemos observar que sobre el 50% de la población o más tiene resultados que superan límites de glucosa en ayunas, lo cual daría lugar a enfermedades como diabetes en los pacientes que superasen por mucho el límite de 100 mg/dL.
+#### En la mayoría de parámetros bioquímicos podemos ver que la mayoría de la población tienen niveles que se encuentran entre los límites recomendados con algunas excepciones esperables. En el caso del colesterol Ldl encontramos un gran desajuste en la mayoría de la población, ya que la gran mayoría exceden el límite de 100 mg/dL, teniendo en cuenta otros parámetros una hipótesis puede ser que las medidas para el parametro de ldl sean erróneos.
+
+### 2.2 ¿Crees que sigue una distribución normal o simétrica en la que se visualiza una distribución parecida a una campana de Gauss? 
+
+#### En líneas generales, los parámetros bioquímicos dan lugar a una curva de Gauss, en la que la mayoría de los pacientes tienen valores similares que suelen encontrarse entre los límites bajo y alto mientras que hay algunos integrantes que se pueden encontrar traspasando dichos límites, aunque suelen ser una excepción. 
+#### Por supuesto hay excepciones en algunos de los parámetros, un ejemplo de ello es la proteína C reactiva, en la que encontramos una mayoría de la población que tiene valores de proteína cercanos a cero, lo cual es esperable ya que su límite es muy bajo (5 mg/L) y va disminuyendo la cantidad de gente que tiene este valor bajo conforme vamos superando dicho límite, ya que lo esperable es tener una cantidad de proteína menor. 
