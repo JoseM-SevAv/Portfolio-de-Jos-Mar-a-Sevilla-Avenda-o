@@ -245,7 +245,7 @@ PlotS
 
 <img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/expresion%20genica.png>
 
-### •	¿Qué interpretación sacas de la distribución de la expresión de los genes cuando los comparamos por tipo de tratamiento? (mínimo 150 palabras de extensión).
+###  1.1 ¿Qué interpretación sacas de la distribución de la expresión de los genes cuando los comparamos por tipo de tratamiento? (mínimo 150 palabras de extensión).
 
 #### En los diferentes gráficos observamos que el fármaco disminuye la expresión de los genes problema mientras que el no-tratamiento del paciente o tratamiento con placebo no afecta a sus niveles de expresión génica, de esta forma se mantienen altos. En todos los casos tratados con fármaco podemos ver que la expresión génica está en un mínimo, sin apenas varianza, mientras que en los pacientes tratados con placebo podemos observar una varianza considerable en la expresión, la varianza del placebo se puede explicar por la diferencia de expresión génica entre diversos miembros de la población.
 #### Investigando un poco más podemos ver que la función de los genes problema se relacionan con las funciones de proliferación celular, diferenciación, transcripción, regulación del ciclo celular, etc...
@@ -509,3 +509,83 @@ crea
 
 #### En líneas generales, los parámetros bioquímicos dan lugar a una curva de Gauss, en la que la mayoría de los pacientes tienen valores similares que suelen encontrarse entre los límites bajo y alto mientras que hay algunos integrantes que se pueden encontrar traspasando dichos límites, aunque suelen ser una excepción. 
 #### Por supuesto hay excepciones en algunos de los parámetros, un ejemplo de ello es la proteína C reactiva, en la que encontramos una mayoría de la población que tiene valores de proteína cercanos a cero, lo cual es esperable ya que su límite es muy bajo (5 mg/L) y va disminuyendo la cantidad de gente que tiene este valor bajo conforme vamos superando dicho límite, ya que lo esperable es tener una cantidad de proteína menor. 
+
+### 3.	Mapea todos los valores de expresión de genes para poder visualizar posibles patrones entre los datos de los pacientes:
+### •	Para responder esta pregunta, apóyate en un heatmap en el que visualices los datos crudos de todas las variables AQ (expresión de genes).
+
+        Ya que el heatmap puede variar de su distribución y color en función de variables aleatorias, para este ejercicio usaremos una seed. Una seed reduce las variaciones de las variables mientras la seed sea igual.
+
+set.seed(1995)
+
+    En este caso, los genes quee buscamos empiezan por "AQ", por lo que seleccionamos todos las variables que contengan genes, en este ejercicio empiezan por "AQ". Esto se puede hacer con "select(starts_with("AQ"))".
+
+genes <- df %>% select(starts_with("AQ"))
+
+        Normalizamos el conjunto de variables, de forma que su media sea 0 y su desviación estandar 1, así todas las variables contribuiran equitativamente al análisis. Trataremos la variable genes como un dataframe con "as.data.frame", y normalizaremos con "scale"
+
+stangenes <- as.data.frame(scale(genes, center = TRUE, scale = TRUE))
+
+        Algunos mapas de calor requieren que se trabajen con matrices númericas, podemos cambiarlas con el comando "as.matrix"
+
+stangenes <- as.matrix(stangenes)
+
+        Translocamos las filas y las columnas del mapa de calor para que los genes nos queden en las filas y los pacientes en las columnas, usamos el comando "t".
+
+stangenes <- t(stangenes)
+
+        Por último realizamos el heatmap, podemos guardarlo en una variable o no hacerlo como en este caso.
+        
+Heatmap(stangenes, 
+
+        Separación del mapa de calor en cuadros visualmente independientes, 3 filas con "row_km" y 8 columnas con "column_km".
+        
+   row_km = 3, column_km = 8, 
+
+        Color del conjunto de datos teniendo en cuenta su escala númerica, azul para los genes poco expresados, blanco para valores normales, rojo para sobreexpresados.
+
+   col = circlize::colorRamp2(c(-2, 0, 2), c("blue", "white", "red")), 
+
+        Nombre de las columnas.
+        
+   column_title = "Pacientes",
+
+        tamaño de letras de columnas.
+
+   column_title_gp = grid::gpar(fontsize = 14),
+
+        Nombre de las filas.
+
+   row_title = "Genes", 
+
+        Tamaño de letras de filas.
+
+   row_title_gp = grid::gpar(fontsize = 14), 
+
+        Nombre de la leyenda.
+
+   name  = "Expresión génica", 
+
+        Distancia de separación entre las columnas hechas con column_km.
+
+   column_gap = unit(1, "mm"), 
+
+        Tamaño de letras de columnas.
+
+   column_names_gp = grid::gpar(fontsize = 7), 
+
+        Distancia de separación entre las filas hechas con row_km.
+
+   row_gap = unit(2, "mm"), 
+
+        Tamaño de letras de los genes.
+
+   row_names_gp = grid::gpar(fontsize = 7), 
+
+        Para crear los bordes blancos entre cuadros.
+
+   rect_gp = gpar(col = "white", lwd = 0.5), 
+
+        Para crear bordes de separación negros entre agrupaciones hechas con "row_km" y "column_km".
+
+   border = TRUE)
+
