@@ -290,6 +290,8 @@ Glu <- ggplot(df, aes(glucosa)) +
 
 Glu
 
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/glucosa.png>
+
         Hacemos lo mismo con el resto de parámetros bioquímicos, algunos de ellos solo tendrán un límite bajo o un límite alto, pero no los dos. La mayoría tendrá ambos.
 
   Leu <- ggplot(df, aes(leucocitos)) +
