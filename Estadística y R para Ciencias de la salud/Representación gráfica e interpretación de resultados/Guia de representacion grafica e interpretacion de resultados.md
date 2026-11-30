@@ -513,7 +513,7 @@ crea
 ### 3.	Mapea todos los valores de expresión de genes para poder visualizar posibles patrones entre los datos de los pacientes:
 ### •	Para responder esta pregunta, apóyate en un heatmap en el que visualices los datos crudos de todas las variables AQ (expresión de genes).
 
-        Ya que el heatmap puede variar de su distribución y color en función de variables aleatorias, para este ejercicio usaremos una seed. Una seed reduce las variaciones de las variables mientras la seed sea igual.
+        Ya que el heatmap puede variar de su distribución y color en función de variables aleatorias, para este ejercicio usaremos una seed. Una seed reduce las variaciones de las variables mientras la seed sea igual, permitiendo que los resultados sean reproducibles.
 
 set.seed(1995)
 
@@ -589,3 +589,23 @@ Heatmap(stangenes,
 
    border = TRUE)
 
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/heatmap.png>
+
+### 3.1 ¿Hay algún tipo de patrón de pacientes que tiene la expresión de genes similar o diferenciada? ¿Hay grupos de genes con patrones de expresión similares o diferenciadas? 
+
+#### En el mapa de calor se pueden reconocer 3 patrones en cuanto a genes se refiere. La función mayoritaria de uno de los grupos de genes, el que contiene el gen TP53, es la proliferación celular. Aquí encontramos 2 grupos de pacientes, aquellos cuyos genes tienen una expresión génica alta y otros que tienen la expresión génica baja. Este grupo de genes se corresponde con los genes problema de la primera pregunta.
+
+#### Las funciones del segundo grupo de genes, el que contiene el gen b2m, están relacionadas con diferentes funciones, tales como la neurogénesis, la proliferación de células gliales, proliferación de células de tejido muscular liso, etc... Por lo que los pacientes con una alta expresión en estos genes pueden ser deportistas ya que el ejercicio físico estimula la neurogenesis.
+
+#### Las funciones del tercer grupo de genes, el que contiene el gen CASP3, están relacionadas con la apoptosis. Aquí encontramos algunos grupos de pacientes que tienen una gran expresión en dichos genes, quizás debido a un gran daño en el ADN.
+
+#### Podemos encontrar varios tipos de pacientes según su expresión génica:
+
+#### - Aquellos cuya expresión génica en las 3 agrupaciones de genes es mínima, en este grupo podríamos encontrar a paciente que no hacen ejercicio físico y no presentan dolencias relacionadas con la apoptosis.
+#### - Aquellos que tienen los genes de la proliferación celular sobreexpresados pero la expresión de los demás genes es mínima.
+#### - Aquellos que tienen sobreexpresados los genes relacionados con la neurogénesis y tejido muscular liso, pero ningún otro grupo de genes. Podrían considerarse deportistas sin ningún tipo de dolencia relacionada con la apoptosis.
+#### - Aquellos que solo tienen sobreexpresados los genes relacionados con la apoptosis, posiblemente con alguna dolencia relacionada con esta.
+#### - Aquellos con los grupos de genes de neurogénesis y proliferación celular.
+#### - Unos con los genes de la proliferación celular y la apoptosis sobreexpresados, aquí podrían encontrarse posibles pacientes de cáncer.
+#### - Un pequeño grupo con los genes de la neurogénesis y la apoptosis sobreexpresados.
+#### - Un pequeña proporción de pacientes con los todos los genes sobreexpresados.
