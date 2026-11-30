@@ -251,3 +251,211 @@ PlotS
 #### Investigando un poco más podemos ver que la función de los genes problema se relacionan con las funciones de proliferación celular, diferenciación, transcripción, regulación del ciclo celular, etc...
 #### Podría decirse que las funciones están relacionadas principalmente con la proliferación celular, y que el fármaco puede tratarse de algún remedio experimental contra un cáncer, ya que a una parte de la población se le ha administrado placebo.
     
+### 2.	Ten en cuenta los siguientes parámetros bioquímicos para toda la población: "glucosa", "leucocitos", "linfocitos", "neutrofilos", "chol", "hdl", "hierro", "igA", "igE", "igG", "igN", "ldl", "pcr", "transferrina", "trigliceridos", "cpk":
+### •	Para responder este ejercicio, apóyate en un histograma en el que se visualice la frecuencia de cada variable, utilizando aproximadamente 30 bins (a mayor bins, mayor número de barras).
+
+        Como en el apartado anterior instalamos las diferentes librerías. En este caso, la única librería nueva es "tidyverse". "tidyverse" es el conjunto de diferentes librerías para trabajar con datasets y gráficas, esta librería contiene otras como "ggplot2", "dplyr", "readr", etc...
+
+if (!requireNamespace("ggplot2", quietly = TRUE))
+    install.packages("tidyverse")
+
+        Llamamos a las librerías que vayamos a utilizar.
+
+library(ggplot2)
+library(tidyverse)
+library(patchwork)
+
+        La variable que usamos es la misma, "df". Como en este caso usamos histogramas se hacen algunas variaciones. Llamamos a la función para hacer gráficos ggplot, en este caso la única variable es glucosa.
+
+Glu <- ggplot(df, aes(glucosa)) + 
+
+        La opción "aes(y=..density..)" le da al histograma la posibilidad de añadir líneas de tendencia con "geom_density" que se ajusten bien a la tendencia de la gráfica. Además especificamos una anchura de banda de 5, 30 bandas, color "lightgreen" y contorno "black".
+        
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") + 
+
+        Añadimos también dos líneas, una para un límite por abajo y otro por encima, todo lo que no entre en estos límites son considerados valores de glucosa anormales.
+
+  geom_vline(xintercept = c(70,100),
+             linetype = 1,
+             color = 2,
+             linewidth = 1)+
+
+        Ponemos las líneas un poco más atrás por el grosor de las mismas, parecerán que están a los valores que les corresponde.
+
+  annotate("text", x=67, y=0.025, label="Límite bajo = 70 mg/dL", angle=90, size = 2.5)+
+  annotate("text", x=97, y=0.025, label="Límite alto = 100 mg/dL", angle=90, size = 2.5)+
+  
+        Añadimos, como en el apartado anterior, nombre al título, eje Y, y eje X.
+
+  labs(title = "Distribución poblacional de glucosa en sangre", x = "Glucosa (mg/dL)", y="Tendencia en la población") + 
+  
+        Le añadimos un estilo suave.
+        
+  theme_minimal() + 
+  
+          Por último añadimos la línea de tendencia de color azul.
+  
+  geom_density(aes(glucosa), color = "blue", linewidth = 1)
+
+
+  Leu <- ggplot(df, aes(leucocitos)) +
+  geom_histogram(aes(y=..density..), binwidth = 0.5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(4.5,11),
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=4, y=0.19, label="Límite bajo = 4.5*10^3 u/mm", angle=90, size = 2.5)+
+  annotate("text", x=10.5, y=0.19, label="Límite alto = 11*10^3 u/mm3", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de leucocitos en sangre", x = "Leucocitos(u*10^3/mm3)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(leucocitos),color = "blue", linewidth = 1)
+Lin <- ggplot(df, aes(linfocitos)) +
+  geom_histogram(aes(y=..density..), binwidth = 0.1, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(1,4),
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=0.9, y=0.7, label="Límite bajo = 1*10^3 u/mm3", angle=90, size = 2.5)+
+  annotate("text", x=3.9, y=0.7, label="Límite alto = 4*10^3 u/mm3", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de linfocitos en sangre", x = "Linfocitos(u*10^3/mm3)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(linfocitos),color = "blue", linewidth = 1)
+Neu <- ggplot(df, aes(neutrofilos)) +
+  geom_histogram(aes(y=..density..), binwidth = 0.5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(2,7.5),
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=1.7, y=0.26, label="Límite bajo = 2*10^3 u/mm3", angle=90, size = 2.5)+
+  annotate("text", x=7.2, y=0.26, label="Límite alto = 7.5*10^3 u/mm3", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de neutrofilos en sangre", x = "Neutrofilos (u*10^3/mm3", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(neutrofilos),color = "blue", linewidth = 1)
+Cho <- ggplot(df, aes(chol)) +
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = 200, #límite alto
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=195, y=0.015, label="Límite alto = 200 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de colesterol en sangre", x = "colesterol (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(chol),color = "blue", linewidth = 1)
+Hd <- ggplot(df, aes(hdl)) +
+  geom_histogram(aes(y=..density..), binwidth = 4, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = 35, #límite bajo
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=33, y=0.03, label="Límite alto = 35 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de Hdl en sangre", x = "Hdl (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(hdl),color = "blue", linewidth = 1)
+Fe <- ggplot(df, aes(hierro)) +
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(37,145), 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=34, y=0.026, label="Límite bajo = 37 ug/dL", angle=90, size = 2.5)+
+  annotate("text", x=142, y=0.026, label="Límite alto = 145 ug/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de hierro en sangre", x = "Hierro (ug/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(hierro),color = "blue", linewidth = 1)
+ingA <- ggplot(df, aes(iga)) +
+  geom_histogram(aes(y=..density..), binwidth = 10, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(76,390), 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=66, y=0.006, label="Límite bajo = 76 mg/dL", angle=90, size = 2.5)+
+  annotate("text", x=380, y=0.006, label="Límite alto = 390 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de inmunoglobulina A en sangre", x = "igA (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(iga),color = "blue", linewidth = 1)
+ingE <- ggplot(df, aes(ige)) +
+  geom_histogram(aes(y=..density..), binwidth = 7.5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(0,380), 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=-10, y=0.01, label="Límite bajo = 0*10^3 u/mL", angle=90, size = 2.5)+
+  annotate("text", x=370, y=0.01, label="Límite alto = 380*10^3 u/mL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de inmunoglobulina E en sangre", x = "igE (U/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(ige),color = "blue", linewidth = 1)
+ingG <- ggplot(df, aes(igg)) +
+  geom_histogram(aes(y=..density..), binwidth = 25, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(650,1500), 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=630, y=0.0025, label="Límite bajo = 650 mg/dL", angle=90, size = 2.5)+
+  annotate("text", x=1480, y=0.0025, label="Límite alto = 1500 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de inmunoglobulina G en sangre", x = "igG (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(igg),color = "blue", linewidth = 1)
+igM <- ggplot(df, aes(ign)) +
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(50,300), 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=45, y=0.015, label="Límite bajo = 50 mg/dL", angle=90, size = 2.5)+
+  annotate("text", x=295, y=0.015, label="Límite alto = 300 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de inmunoglobulina N en sangre", x = "igM (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(ign),color = "blue", linewidth = 1)
+ld <- ggplot(df, aes(ldl)) +
+  geom_histogram(aes(y=..density..), binwidth = 10, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = 100, 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=95, y=0.01, label="Límite alto = 100 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de ldl en sangre", x = "Ldl (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(ldl),color = "blue", linewidth = 1)
+Pc <- ggplot(df, aes(pcr)) +
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = 5, 
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=10, y=0.05, label="Límite alto = 5 mg/L", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de proteína C reactiva en sangre", x = "PCR (mg/L)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(pcr),color = "blue", linewidth = 1)
+Tra <- ggplot(df, aes(transferrina)) +
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(200, 400),
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=195, y=0.01, label="Límite bajo = 200 mg/dL", angle=90, size = 2.5)+
+  annotate("text", x=395, y=0.01, label="Límite alto = 400 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de transferrina en sangre", x = "Transferrina (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(transferrina),color = "blue", linewidth = 1)
+Trigl <- ggplot(df, aes(trigliceridos)) +
+  geom_histogram(aes(y=..density..), binwidth = 10, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(30, 200),
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=20, y=0.007, label="Límite bajo = 30 mg/dL", angle=90, size = 2.5)+
+  annotate("text", x=190, y=0.007, label="Límite alto = 200 mg/dL", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de trigliceridos en sangre", x = "Trigliceridos (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(trigliceridos),color = "blue", linewidth = 1)
+crea <- ggplot(df, aes(cpk)) +
+  geom_histogram(aes(y=..density..), binwidth = 5, bins = 30, color = "black", fill = "lightgreen") +
+  geom_vline(xintercept = c(30, 200),
+             linetype = 1,
+             color = 2,
+             linewidth = 1) +
+  annotate("text", x=25, y=0.017, label="Límite bajo = 30 U/L", angle=90, size = 2.5)+
+  annotate("text", x=195, y=0.017, label="Límite alto = 200 U/L", angle=90, size = 2.5)+
+  labs(title = "Distribución poblacional de creatinfosfoquinasa en sangre", x = "CPK (mg/dL)", y="Tendencia en la población") +
+  theme_minimal() +
+  geom_density(aes(cpk),color = "blue", linewidth = 1)
