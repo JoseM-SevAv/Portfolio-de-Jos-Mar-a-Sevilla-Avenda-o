@@ -43,9 +43,9 @@ genes <- df %>% select(starts_with("AQ"))
 
 genes.names <- variable.names(genes)
 
-#################################################################
-##                   Test Shapiro-Wilk n<=30                   ##
-#################################################################
+
+##                   Test Shapiro-Wilk n<=30                   
+
 
     Ya que estamos trabajando con 30 genes, podemos usar el test Saphiro-Wilk para datasets con 30 muestras o menos. Ya que, tras el test de Saphiro-Wilk podemos obtener muchos datos, crearemos una serie de listas vacias en las que luego meteremos nuestos datos obtenidos del test.
 
@@ -55,11 +55,9 @@ p_valor <- c()
 Método <- c()
 Interpretación <- c()
 
-# Creamos una serie de vectores vacios y los introducimos en variables que usaremos mas tarde
+        Hacemos un bucle for con la longitud de los nombre de los genes (1:30)
 
 for (i in 1:length(genes.names)){
-  
-  # Hacemos un bucle for con la longitud de los nombre de los genes (1:30)
   
   genes.shapiro <- shapiro.test(genes[[genes.names[i]]])
   genes.shapiro$data.name <- genes.names[i]
