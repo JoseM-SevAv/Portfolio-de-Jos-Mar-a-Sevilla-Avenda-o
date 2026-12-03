@@ -1,4 +1,8 @@
-### En esta actividad se aplicarán los conceptos aprendidos sobre bioestadística descriptiva. Utilizarás un dataset que contiene información de la expresión de 40 genes en 65 pacientes, cada uno con distintos tipos de tratamiento y características tumorales. El objetivo principal, en primer lugar, se pretende comprobar la normalidad de la distribución de la expresión de los genes para asegurar los supuestos estadísticos necesarios. Luego, se calcularán los descriptivos de la base de datos (variables bioquímicas, síntomas, variables sociodemográficas y de los genes) en: 1) función del tratamiento y del tipo de extensión tumoral; 2) según la edad categorizando por la mediana. En la tabla descriptiva, tendrás que reflejar las medias y desviaciones estándar en caso de ser datos paramétricos o medianas y rangos intercuartílicos si son datos no paramétricos. Por último, en la tabla se tendrá que reflejar el valor P que hace referencia al contraste de hipótesis correspondiente a cada una de las variables de la tabla descriptiva para determinar si existen diferencias significativas entre el tratamiento y de la extensión tumoral.
+### En esta actividad aplicaremos los conceptos aprendidos sobre bioestadística descriptiva. Utilizarmos un dataset que contiene información de la expresión de 30 genes en 65 pacientes, cada uno con distintos tipos de tratamiento y características tumorales. 
+
+### El objetivo principal, en primer lugar, se pretende comprobar la normalidad de la distribución de la expresión de los genes para asegurar los supuestos estadísticos necesarios. 
+
+### 1.	Comprobar la normalidad de los genes y realizar una interpretación de los resultados obtenidos:
 
     Como en el anterior ejercicio, primero instalamos las diferentes librerias si es que no las tenemos instaladas ya.
 
@@ -47,7 +51,7 @@ genes.names <- variable.names(genes)
 ##                   Test Shapiro-Wilk n<=30                   
 
 
-    Ya que estamos trabajando con 30 genes, podemos usar el test Saphiro-Wilk para datasets con 30 muestras o menos. Ya que, tras el test de Saphiro-Wilk podemos obtener muchos datos, crearemos una serie de listas vacias en las que luego meteremos nuestos datos obtenidos del test.
+    Ya que estamos trabajando con 30 genes, podemos usar el test de normalidad de Saphiro-Wilk para datasets con 30 muestras o menos. Ya que, tras el test de Saphiro-Wilk podemos obtener muchos datos, crearemos una serie de vectores vacios en las que luego meteremos nuestos datos obtenidos del test.
 
 Gen <- c()
 estadistica <- c()
@@ -55,19 +59,31 @@ p_valor <- c()
 Método <- c()
 Interpretación <- c()
 
-        Hacemos un bucle for con la longitud de los nombre de los genes (1:30)
+        Hacemos un bucle for con la longitud de los nombre de los genes (1:30) y utilizamos el dataset genes para evaluar la normalidad de sus datos.
 
 for (i in 1:length(genes.names)){
+
+        Hacemos el test Shaphiro-Wilk sobre los genes y metemos el resultado en la variable genes.shapiro, con todos los datos que tiene.
   
   genes.shapiro <- shapiro.test(genes[[genes.names[i]]])
+
+          Nombramos cada uno de los genes de la variable genes.shapiro con la variable de genes.names que teníamos.
+          
   genes.shapiro$data.name <- genes.names[i]
+
+        Y esos nombres los metemos en el vector Gen.
+          
   Gen[genes.names[i]] <- genes.shapiro$data.name
+
+        Además apuntamos el p_valor de cada gen.
+  
   p_valor[genes.names[i]] <- genes.shapiro$p.value
+
+        Y el método que se ha utilizado.
+  
   Método <- genes.shapiro$method
   
-  # Hacemos un test de normalidad de shapiro-Wilk con el data.frame de los genes.
-  # Cambiamos los nombres de los resultados del test shapiro por los nombre de los genes,
-  # Introducimos cada una de las variables del test en los vectores que hemos creado previamente.
+        También apuntaremos si el test de normalidad da paramétrico o no paramétrico para cada uno de los genes atendiendo a la distribución de los mismos, se usará un p-valor de referencia de 0.05.
   
   if (p_valor[genes.names[i]] < 0.05) {
     Interpretación[genes.names[i]] <- "No paramétrico"
@@ -77,15 +93,15 @@ for (i in 1:length(genes.names)){
   }
 }
 
-# Interpretamos los resultados en función de si son o no paramétricos, y para ello usamos el p_value.
+        Una vez tengamos el nombre de cada gen, el método que se ha usado, el p-valor obtenido y su interpretación, se meterá todo en un data.frame para representarlo todo en una tabla posteriormente.
 
 Shap <- data.frame(Gen, Método, p_valor, Interpretación)
 
-# Metemos nuestras variables en un data.frame de nombre Shap
+        Usamos la librería "gt" para meter representar nuestras variables del data.frame.
 
 Shap  %>% gt() %>%
 
-# Con la librería gt creamos una tabla a partir del data.frame obtenido
+    Se pondrán además dos pies de tabla para explicar dos parámetros. Uno de ellos se usará en el método de normalización usado y el otro con la interpretación que se usará para ver si estamos ante una variable con distribución normal o no.
 
   tab_footnote(
   footnote = "Método de normalización usado", 
@@ -93,12 +109,10 @@ Shap  %>% gt() %>%
   tab_footnote(footnote = "Según el p_valor obtenido en la prueba de Shapiro-Wilk, interpretamos si la variable es parámetrica o no paramétrica", 
                locations = cells_column_labels(columns = Interpretación))
 
-# Especificamos los pies de tabla con tab_footnote, que nos permite etiquetar con un número 
-# algunos datos de nuestro data.frame, y poner un pie de tabla abajo explicando dichas etiquetas.
+        Hacemos lo mismo para el test Anderson-Darling para datasets entre 20 y 1000 variables para tener una segunda opinión
 
-#################################################################
-##           Test Anderson-Darling para n>20, n<1000           ##
-#################################################################
+          Test Anderson-Darling para n>20, n<1000          
+
 
 Gen <- c()
 Método <- c()
@@ -108,18 +122,12 @@ Interpretación <- c()
 
 for (i in 1:length(genes.names)){
   
-  # Hacemos un bucle for con la longitud de los nombre de los genes (1:30)
-  
   genes.ad <- ad.test(genes[[genes.names[i]]])
   genes.ad$data.name <- genes.names[i]
   Gen[genes.names[i]] <- genes.ad$data.name
   estadistica[genes.names[i]] <- genes.ad$statistic
   p_valor[genes.names[i]] <- genes.ad$p.value
   Método <- genes.ad$method
-  
-  # Hacemos un test de normalidad de shapiro-Wilk con el data.frame de los genes.
-  # Cambiamos los nombres de los resultados del test shapiro por los nombre de los genes,
-  # Introducimos cada una de las variables del test en los vectores que hemos creado previamente.
   
   if (p_valor[genes.names[i]] < 0.05) {
     Interpretación[genes.names[i]] <- "No paramétrica"
@@ -129,20 +137,13 @@ for (i in 1:length(genes.names)){
   }
 }
 
-# Interpretamos los resultados en función de si son o no paramétricos, y para ello usamos el p_value.
-
 ad <- data.frame(Gen, Método, p_valor, Interpretación)
 
-# Metemos nuestras variables en un data.frame de nombre ad
-
 ad %>% gt() %>%
-
-# Con la librería gt creamos una tabla a partir del data.frame obtenido
-
 tab_footnote(
   footnote = "Método de normalización usado", 
   locations = cells_column_labels(columns = Método)) %>%
-  tab_footnote(footnote = "Según el p_valor obtenido en la prueba de Shapiro-Wilk, interpretamos si la variable es parámetrica o no paramétrica", 
+  tab_footnote(footnote = "Según el p_valor obtenido en la prueba de Anderson-Darling, interpretamos si la variable es parámetrica o no paramétrica", 
                locations = cells_column_labels(columns = Interpretación))
 
 # Especificamos los pies de tabla con tab_footnote, que nos permite etiquetar con un número 
