@@ -109,6 +109,9 @@ Shap  %>% gt() %>%
   tab_footnote(footnote = "Según el p_valor obtenido en la prueba de Shapiro-Wilk, interpretamos si la variable es parámetrica o no paramétrica", 
                locations = cells_column_labels(columns = Interpretación))
 
+
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/Shapiro-Wilk.png>
+
         Hacemos lo mismo para el test Anderson-Darling para datasets entre 20 y 1000 variables para tener una segunda opinión
 
           Test Anderson-Darling para n>20, n<1000          
@@ -146,5 +149,11 @@ tab_footnote(
   tab_footnote(footnote = "Según el p_valor obtenido en la prueba de Anderson-Darling, interpretamos si la variable es parámetrica o no paramétrica", 
                locations = cells_column_labels(columns = Interpretación))
 
-# Especificamos los pies de tabla con tab_footnote, que nos permite etiquetar con un número 
-# algunos datos de nuestro data.frame, y poner un pie de tabla abajo explicando dichas etiquetas.
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/anderson-darling.png>
+
+#### En este caso podemos observar que ninguno de los genes sigue una distribución normal. 
+
+#### Para comprobar esto, hemos usado una prueba de normalidad Anderson-Darling, la cual se recomienda usar cuando tenemos entre 20 y 1000 observaciones (65 en este caso, las cuales se corresponden con el número de pacientes). Al igual que muchas pruebas de normalidad, usamos un intervalo de confianza de 0.05 (p-value < 0.05). En todos los casos observados se ha obtenido un intervalo de confianza mucho menor a 0.05, con estos valores rechazamos la hipótesis nula de que las variables genes sigan una distribución normal.
+
+#### Por lo tanto, se asumirá que estas variables no se ajustan a criterios paramétricos. Para realizar un estudio estadístico sobre estos datos se usarán cálculos de estadística no paramétrica. Como veremos más adelante, no se pueden usar medias como la media aritmética o la medida de la dispersión por medio de la desviación estándar, ya que las observaciones de los datos no siguen una distribución continua en forma de campana simétrica. En su lugar se usarán otro tipo de cálculos para estadística no paramétrica.
+
