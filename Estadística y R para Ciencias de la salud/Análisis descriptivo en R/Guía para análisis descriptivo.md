@@ -54,7 +54,6 @@ genes.names <- variable.names(genes)
     Ya que estamos trabajando con 30 genes, podemos usar el test de normalidad de Saphiro-Wilk para datasets con 30 muestras o menos. Ya que, tras el test de Saphiro-Wilk podemos obtener muchos datos, crearemos una serie de vectores vacios en las que luego meteremos nuestos datos obtenidos del test.
 
 Gen <- c()
-estadistica <- c()
 p_valor <- c()
 Método <- c()
 Interpretación <- c()
@@ -156,4 +155,50 @@ tab_footnote(
 #### Para comprobar esto, hemos usado una prueba de normalidad Anderson-Darling, la cual se recomienda usar cuando tenemos entre 20 y 1000 observaciones (65 en este caso, las cuales se corresponden con el número de pacientes). Al igual que muchas pruebas de normalidad, usamos un intervalo de confianza de 0.05 (p-value < 0.05). En todos los casos observados se ha obtenido un intervalo de confianza mucho menor a 0.05, con estos valores rechazamos la hipótesis nula de que las variables genes sigan una distribución normal.
 
 #### Por lo tanto, se asumirá que estas variables no se ajustan a criterios paramétricos. Para realizar un estudio estadístico sobre estos datos se usarán cálculos de estadística no paramétrica. Como veremos más adelante, no se pueden usar medias como la media aritmética o la medida de la dispersión por medio de la desviación estándar, ya que las observaciones de los datos no siguen una distribución continua en forma de campana simétrica. En su lugar se usarán otro tipo de cálculos para estadística no paramétrica.
+
+### 2.	Calcular y analizar estadísticas descriptivas de los valores sin transformar (media + desviación estándar si son paramétricas, mediana + rango intercuartílico (p25-p75) si no lo son) de las variables bioquímicas, síntomas, sociodemográficas y de los genes:
+
+        Todas las variables a las que hace referencia este ejercicio son numéricas, por lo que cogeremos todas las variables numéricas del dataset y las metemos en una variable.
+
+nums.df <- select_if(df, is.numeric) 
+
+        La única variable que no hace falta analizar es el id, por lo que la eliminaremos del dataset.
+
+nums.df$id <- NULL
+
+        Nos prepararemos para hacer un test de normalidad de Anderson-Darling, primero apuntamos los nombres de las variables.
+
+categorias <- variable.names(nums.df)
+
+        Preparamos variables con listas vacías y las llenamos con los datos del test de Anderson-Darling.
+
+df.p_val <- c()
+df.mediana <- c()
+df.media <- c()
+df.cuartil <- c()
+df.ds <- c()
+cats.par <- c()
+cats.nopar <- c()
+
+        Como tenemos que calcular diferentes estadísticas descriptivas según si la variable es paramétrica o no paramétrica, se hará un bucle for y se separarán las variables en paramétricas y no paramétricas mediante el condicional if.
+
+for (i in 1:length(categorias)){{
+  df.ad <- ad.test(nums.df[[categorias[i]]])
+  df.ad$data.name <- categorias[i]
+  df.p_val[categorias[i]] <- df.ad$p.value
+  if (df.p_val[categorias[i]] < 0.05) {
+    cats.nopar[categorias[i]] <- df.ad$data.name
+    df.mediana[categorias[i]] <- median(nums.df[[categorias[i]]])
+    df.cuartil[categorias[i]] <- IQR(nums.df[[categorias[i]]])
+  }
+  if (df.p_val[categorias[i]] > 0.05) {
+    cats.par[categorias[i]] <- df.ad$data.name
+    df.ds[categorias[i]] <- sd(nums.df[[categorias[i]]])
+    df.media[categorias[i]] <- mean(nums.df[[categorias[i]]])
+  }}}
+
+        Se separan las categorías paramétricas y no paramétricas para poder etiquetarlas después.
+
+cat("Las variables paramétricas son:", cats.par)
+cat("Las variables no paramétricas son:", cats.nopar)
 
