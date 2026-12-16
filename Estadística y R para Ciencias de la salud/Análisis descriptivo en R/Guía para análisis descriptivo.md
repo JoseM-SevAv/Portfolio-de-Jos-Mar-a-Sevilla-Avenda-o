@@ -202,21 +202,34 @@ for (i in 1:length(categorias)){{
 cat("Las variables paramétricas son:", cats.par)
 cat("Las variables no paramétricas son:", cats.nopar)
 
-<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/categorias-parametricas.png>
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/categorias%20parametricas.png>
 
 #### Tras ver la distribución de los datos de los genes por medio del test de normalidad de Anderson-Darling para ver si las diferentes variables son paramétricas o no, vemos que solo 6 de ellas lo son. Como hemos podido observar antes, ninguno de los genes es considerado como variable paramétrica.
 
-        Una vez tenemos hecho el test de normalidad de Anderson-Darling creamos una tabla para
+#### •	En función del tratamiento (1er nivel) y de la extensión tumoral (2º nivel), crea una tabla descriptiva únicamente con las variables de genes.
+
+#### Test Wilcoxon por tratamiento y extensión tumoral.
+
+        Creamos una tabla descriptiva solo para las variables de los genes, podemos usar la opción de "starts_with()" para llevarlo a cabo.
 
 genes <- df %>% select(tratamiento, extension, starts_with("AQ"))
 
+        Usaremos una test Wilcoxon para muestras pareadas para ver si hay diferencias en la expresión génica de los genes en función de si son tratados con el fármaco o con placebo, y según si el tumor es metastásico o localizado. Esta vez usaremos la función de "tbl_strata()" para crear la tabla, ya que los datos se separarán en función del tratamiento, y despues de la extensión. Marcamos primero la separación mediante tratamiento con "strata= tratamiento"
 
+tabla <-  genes %>% tbl_strata(strata= tratamiento, .tbl_fun = ~.x %>%
 
-tabla <-  genes %>% tbl_strata(strata= tratamiento,
-             .tbl_fun = ~.x %>%
-               tbl_summary(by= extension, digits = list(all_continuous() ~ c(1,1)),
-                           statistic = all_continuous() ~"{median} ({IQR})") %>%
-               add_p())
+       Después marcaremos la segunda separación, que será sobre la que se realizará el test Wilcoxon para muestras pareadas, le indicamos que solo queremos un dígito de decimales con "digits=", las funciones estadísticas que se buscan, como ya hemos dicho antes y teniendo en cuenta que tratamos con variables no paramétricas, serán la mediana y el rango intercuartílico, lo añadimos con "statistic=".
+        
+tbl_summary(by= extension, digits = list(all_continuous() ~ c(1,1)),statistic = all_continuous() ~"{median} ({IQR})") %>%
+               
+        Por último añadimos el p-valor. Por defecto este p-valor se saca en función del test Wilcoxon para muestras pareadas.
+               
+add_p())
+
+        Llamamos a la tabla.
 
 tabla
+
+
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/tabla_descriptiva.png>
 
