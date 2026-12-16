@@ -206,11 +206,11 @@ cat("Las variables no paramétricas son:", cats.nopar)
 
 #### Tras ver la distribución de los datos de los genes por medio del test de normalidad de Anderson-Darling para ver si las diferentes variables son paramétricas o no, vemos que solo 6 de ellas lo son. Como hemos podido observar antes, ninguno de los genes es considerado como variable paramétrica.
 
-#### •	En función del tratamiento (1er nivel) y de la extensión tumoral (2º nivel), crea una tabla descriptiva únicamente con las variables de genes.
+### •	En función del tratamiento (1er nivel) y de la extensión tumoral (2º nivel), crea una tabla descriptiva únicamente con las variables de genes.
 
-#### Test Wilcoxon por tratamiento y extensión tumoral.
+### Test Wilcoxon por tratamiento y extensión tumoral.
 
-        Creamos una tabla descriptiva solo para las variables de los genes, podemos usar la opción de "starts_with()" para llevarlo a cabo.
+        Creamos una tabla descriptiva solo para las variables de los genes en el apartado de tratamiento y extensión, podemos usar la opción de "starts_with()" para llevarlo a cabo.
 
 genes <- df %>% select(tratamiento, extension, starts_with("AQ"))
 
@@ -233,3 +233,45 @@ tabla
 
 <img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/tabla_descriptiva.png>
 
+#### Para hacer los cálculos bioestadísticos, como ya hemos mencionado antes, no podemos usar la media aritmética y la desviación estándar. En su lugar usaremos la mediana para ver el valor exacto al cual tienden la mayoría de observaciones, y mediremos el grado de dispersión de los datos por medio del rango intercuartílico.
+
+#### Usaremos la prueba de hipótesis de Wilcoxon para muestras pareadas. En nuestro caso haremos 2 separaciones, las cuales serán en función del tratamiento utilizado, y dentro de esto, en función de la extensión tumoral, obteniendo de esta forma 4 clasificaciones de los datos. Para ver si estas variables pareadas siguen la misma tendencia central.
+
+#### Aquí podemos encontrar 3 variantes en los diferentes genes:
+
+#### - Aquellos cuya tendencia central de los datos es diferente, es decir, se rechaza la hipótesis nula de que no haya diferencias (p-value < 0.05). Esto se puede interpretar como, independientemente de que haya habido tratamiento o no, los genes se expresan diferente en función de la extensión tumoral que tenga el paciente. Aquí encontramos ACTB o B2M entre otros.
+#### - Aquellos cuya tendencia central de los datos es diferente solo cuando son tratados con placebo, es decir, se rechaza la hipótesis nula de que no haya diferencias (p-value < 0.05) con el placebo, pero se acepta en caso de haber sido tratados. Esto se puede interpretar como que el tratamiento ha hecho efecto sobre estos grupos de genes. Estas similitudes en la expresión génica entre pacientes con extensión tumoral localizada y metastásica cuando los pacientes se tratan, pero que no aparecen cuando no se tratan las encontramos en los genes BRCA1 y BRCA2 entre otros.
+#### - Por último encontramos aquellos genes que independientemente del tratamiento, no se observan diferencias en la tendencia central de su expresión génica en entre los pacientes con extensión tumoral localizada y metastásica, se aceptan sus hipótesis nulas de que no haya diferencias (p-value > 0.05). Sin embargo, podemos encontrar un rango intercuartílico muy alto en comparación a la mediana, mostrandonos un amplo grado de dispersión. Este problema se podría solucionar con mas observaciones en otros pacientes. Aquí encontramos AKT1 y MYC entre otros.
+
+
+### •	En función de la edad en 2 categorías según la mediana (categoría 1: edad <percentil 50 de edad; categoría 2: edad >=percentil 50 de edad), crea una tabla descriptiva únicamente con las variables de genes.
+
+### Test Wilcoxon por edad.
+
+        Queremos ver si hay algún tipo de diferencia en la expresión de los genes en función de la edad del individuo, para ello seleccionaremos la categoría de la edad y las variables de los genes.
+
+        Para realizar este apartado usamos las variables de los genes en la categoría de la edad edad. 
+
+genes2 <- df %>% select(edad, starts_with("AQ"))
+
+        Ya que queremos hacer un percentil 50, se hará en función de la mediana, se realizará la mediana con la función "median()"
+
+edad.media <- median(genes2$edad)
+
+        La categoría edad se dividirá en 2 con la función "mutate", de modo que si tienen una edad por encima de la mediana pertenecerán a un percentil 50 y si tienen menos al otro, estas subcategorías se llamaran "Edad_cat ≥ percentil 50" y "Edad_cat < percentil 50", esto se mete en la variable edades.
+
+genes2 <- genes2 %>%
+  mutate(edades = if_else(edad >= edad.media, "Edad_cat ≥ percentil 50", "Edad_cat < percentil 50"))
+
+        Una vez tenemos estas sub-categorías nuevos eliminamos la categoría edad asignandole NULL.
+
+genes2$edad <- NULL
+
+        En este caso como solo hay que separar por la variable edades, es decir, una sola categoría, usaremos la función "tbl_summary", el resto permanecerá igual, mismos "digits=" y mismos "statistic=", se le añadirá el p-valor del test de muestras pareadas de Wilcoxon
+
+tabla2 <-  genes2  %>% tbl_summary(by = edades, digits = list(all_continuous() ~ c(1,1)), statistic = all_continuous() ~"{median} ({IQR})") %>%
+  add_p()
+
+tabla2
+
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/tabla_descriptiva2.png>
