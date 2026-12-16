@@ -275,3 +275,11 @@ tabla2 <-  genes2  %>% tbl_summary(by = edades, digits = list(all_continuous() ~
 tabla2
 
 <img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/tabla_descriptiva2.png>
+
+#### Al igual que con la anterior tabla, aquí veremos como se comportan los genes en función de la edad de la población, separando aquello con mayor edad de aquellos con menor edad, para ver si la edad es un factor importante en la expresión génica.
+
+#### Al igual que antes usaremos el test de Wilcoxon para muestras pareadas a partir de los cálculos estadísticos de la mediana y el rango intercuartílico. 
+
+#### Aquí encontramos 2 tipos de resultados:
+#### - Aquellos cuya tendencia central no presenta diferencias en la expresión génica en función de la edad, este tipo de resultados se encuentra en la inmensa mayoría de genes. Aquí aceptaríamos la hipótesis nula de que no hay diferencias en función de la edad (p-value > 0.05). Sin embargo, si nos fijamos en los resultados vemos que las medianas obtenidas son muy diferentes y sus rangos intercuartílicos muy altos, lo que nos muestra un rango de dispersión muy amplio en los resultados de los genes. Una medida para solucionar este error podría ser realizar el estudio con más observaciones. 
+#### - Aquellos cuya tendencia central si presenta diferencias en la expresión génica en función de la edad. Aquí rechazaríamos la hipótesis nula de que no hay diferencias en función de la edad (p-value < 0.05). Aunque aquí encontramos el mismo problema que en el otro grupo: las medianas si que son diferentes, pero el rango intercuartílico es muy grande.
