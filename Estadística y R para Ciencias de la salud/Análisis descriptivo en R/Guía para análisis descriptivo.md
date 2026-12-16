@@ -202,3 +202,21 @@ for (i in 1:length(categorias)){{
 cat("Las variables paramétricas son:", cats.par)
 cat("Las variables no paramétricas son:", cats.nopar)
 
+<img src=https://github.com/JoseM-SevAv/Portfolio-de-Jos-Mar-a-Sevilla-Avenda-o/blob/main/images/categorias-parametricas.png>
+
+#### Tras ver la distribución de los datos de los genes por medio del test de normalidad de Anderson-Darling para ver si las diferentes variables son paramétricas o no, vemos que solo 6 de ellas lo son. Como hemos podido observar antes, ninguno de los genes es considerado como variable paramétrica.
+
+        Una vez tenemos hecho el test de normalidad de Anderson-Darling creamos una tabla para
+
+genes <- df %>% select(tratamiento, extension, starts_with("AQ"))
+
+
+
+tabla <-  genes %>% tbl_strata(strata= tratamiento,
+             .tbl_fun = ~.x %>%
+               tbl_summary(by= extension, digits = list(all_continuous() ~ c(1,1)),
+                           statistic = all_continuous() ~"{median} ({IQR})") %>%
+               add_p())
+
+tabla
+
